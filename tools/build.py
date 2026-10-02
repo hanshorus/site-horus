@@ -33,7 +33,13 @@ ICON = {
     "play": '<path d="M8 5v14l11-7z"/>',
     "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "chat": '<path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5"/>',
 }
+
+PHONE = "+55 (11) 4858.5773"
+TEL = "tel:+551148585773"
+WHATSAPP = "https://wa.me/551148585773?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Horus%20Group."
+EMAIL = "horus@horusgrp.com.br"
 
 
 def icon(name, cls="icon"):
@@ -120,8 +126,9 @@ FOOTER = f'''<footer class="site-footer">
     <div>
       <h2 class="footer-title">Contato</h2>
       <ul class="footer-contact">
-        <li>{icon("phone")}<a href="tel:+551148585773">+55 (11) 4858.5773</a></li>
-        <li>{icon("mail")}<a href="mailto:horus@horusgrp.com.br">horus@horusgrp.com.br</a></li>
+        <li>{icon("phone")}<a href="{TEL}">{PHONE}</a></li>
+        <li>{icon("chat")}<a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li>{icon("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li>{icon("briefcase")}<a href="mailto:rh@horusgrp.com.br">rh@horusgrp.com.br</a></li>
       </ul>
     </div>
@@ -195,11 +202,11 @@ def cta_band():
   <div class="container cta-inner">
     <div>
       <h2>Vamos conversar sobre a sua operação?</h2>
-      <p>Conheça as soluções sob medida da Horus para o seu negócio.</p>
+      <p>Atendimento por telefone, WhatsApp e e-mail: {PHONE} · {EMAIL}</p>
     </div>
     <div class="cta-actions">
-      <a href="contato.html" class="btn btn-light">Entre em contato</a>
-      <a href="tel:+551148585773" class="btn btn-outline-light">{icon("phone")} +55 (11) 4858.5773</a>
+      <a href="{WHATSAPP}" class="btn btn-light" target="_blank" rel="noopener">{icon("chat")} Fale pelo WhatsApp</a>
+      <a href="mailto:{EMAIL}" class="btn btn-outline-light">{icon("mail")} Enviar e-mail</a>
     </div>
   </div>
 </section>'''
@@ -706,50 +713,45 @@ page("multimidia.html", "Multimídia | Horus Group",
 
 # ----------------------------------------------------------------- CONTATO
 ct = f'''
-{page_hero("Contato", "Fale com a Horus", "Envie sua mensagem e nossa equipe retornará o contato.", ["Contato"])}
+{page_hero("Contato", "Fale com a Horus", "Atendimento por telefone, WhatsApp e e-mail.", ["Contato"])}
 
 <section class="section">
-  <div class="container contact-grid">
-    <div class="reveal">
-      <h2 class="h-sub">Atendimento</h2>
-      <ul class="contact-list">
-        <li>{icon("phone")}<div><span>Telefone</span><a href="tel:+551148585773">+55 (11) 4858.5773</a></div></li>
-        <li>{icon("mail")}<div><span>E-mail</span><a href="mailto:horus@horusgrp.com.br">horus@horusgrp.com.br</a></div></li>
-      </ul>
-      <div class="careers-card">
-        <p class="eyebrow">Trabalhe conosco</p>
-        <h2>Faça parte da nossa equipe</h2>
-        <p>Para fazer parte de nossa equipe, basta enviar seu currículo para o e-mail:</p>
-        <a href="mailto:rh@horusgrp.com.br?subject=Curr%C3%ADculo" class="link-arrow">rh@horusgrp.com.br {ARROW}</a>
-      </div>
+  <div class="container">
+    <div class="channel-grid">
+      <article class="channel reveal">
+        {icon("chat")}
+        <p class="channel-label">Telefone e WhatsApp</p>
+        <a class="channel-value" href="{TEL}">{PHONE}</a>
+        <p class="muted">Fale com nossa equipe por ligação ou mensagem.</p>
+        <div class="channel-actions">
+          <a href="{WHATSAPP}" class="btn btn-primary" target="_blank" rel="noopener">{icon("chat")} Conversar no WhatsApp</a>
+          <a href="{TEL}" class="btn btn-secondary">{icon("phone")} Ligar</a>
+        </div>
+      </article>
+      <article class="channel reveal">
+        {icon("mail")}
+        <p class="channel-label">E-mail</p>
+        <a class="channel-value" href="mailto:{EMAIL}">{EMAIL}</a>
+        <p class="muted">Envie sua mensagem e nossa equipe retornará o contato.</p>
+        <div class="channel-actions">
+          <a href="mailto:{EMAIL}" class="btn btn-primary">{icon("mail")} Enviar e-mail</a>
+        </div>
+      </article>
+      <article class="channel channel-dark reveal">
+        {icon("briefcase")}
+        <p class="channel-label">Trabalhe conosco</p>
+        <a class="channel-value" href="mailto:rh@horusgrp.com.br?subject=Curr%C3%ADculo">rh@horusgrp.com.br</a>
+        <p>Para fazer parte de nossa equipe, basta enviar seu currículo para o e&#8209;mail acima.</p>
+        <div class="channel-actions">
+          <a href="mailto:rh@horusgrp.com.br?subject=Curr%C3%ADculo" class="btn btn-light">{icon("mail")} Enviar currículo</a>
+        </div>
+      </article>
     </div>
-
-    <form class="contact-form reveal" id="contact-form" novalidate>
-      <h2>Envie sua mensagem</h2>
-      <p class="muted">Campos marcados com * são obrigatórios.</p>
-      <label>Nome *<input type="text" name="nome" autocomplete="name" required></label>
-      <label>Empresa<input type="text" name="empresa" autocomplete="organization"></label>
-      <div class="field-row">
-        <label>E-mail *<input type="email" name="email" autocomplete="email" required></label>
-        <label>Telefone<input type="tel" name="telefone" autocomplete="tel"></label>
-      </div>
-      <label>Assunto
-        <select name="assunto">
-          <option>Horus Prevention — Prevenção a Fraudes</option>
-          <option>Horus Risk — Concessão de Crédito</option>
-          <option>Consultoria</option>
-          <option>Outros assuntos</option>
-        </select>
-      </label>
-      <label>Mensagem *<textarea name="mensagem" rows="5" required></textarea></label>
-      <button type="submit" class="btn btn-primary btn-block">Enviar mensagem</button>
-      <p class="form-note" role="status" aria-live="polite"></p>
-    </form>
   </div>
 </section>
 '''
 page("contato.html", "Contato | Horus Group",
-     "Entre em contato com a Horus Group: +55 (11) 4858.5773 · horus@horusgrp.com.br. Trabalhe conosco: rh@horusgrp.com.br.",
+     "Entre em contato com a Horus Group: +55 (11) 4858.5773 (telefone e WhatsApp) · horus@horusgrp.com.br. Trabalhe conosco: rh@horusgrp.com.br.",
      "contato", ct)
 
 print("ok")

@@ -39,10 +39,21 @@ python3 tools/build.py
 Estilos em `assets/css/style.css`; comportamento (menu mobile, animações, player de vídeos, formulário)
 em `assets/js/main.js`.
 
-## Pendências antes de publicar
+## Pendências
 
-- **Formulário de contato**: hoje ele abre o aplicativo de e-mail do visitante (`mailto:`). Para envio direto,
-  ligar a um backend (o PHP atual do site, Formspree, etc.) e adicionar proteção anti-spam.
-- **Logotipos em alta resolução**: os logos e fotos vieram do site atual e são pequenos (ex.: logo com 197 px).
-  Versões em SVG ou PNG maiores deixarão o site mais nítido em telas retina.
-- **Versões em inglês e espanhol**: os links EN/ES apontam para as páginas do site atual.
+| Status | Item | Como resolver |
+| :---: | --- | --- |
+| ⏳ Pendente | **Logotipos em melhor resolução.** Os atuais vieram do site antigo e são pequenos (o do Horus Group tem 197 × 76 px), por isso ficam levemente borrados em telas de alta resolução. | Receber os logos em SVG (ideal) ou PNG com fundo transparente, com pelo menos 600 px de largura, e substituir os arquivos abaixo **mantendo os mesmos nomes**. Nenhuma outra alteração é necessária. |
+| ℹ️ Decidido | **Fotos.** Fotos reais da operação não podem ser usadas no momento (NDA). O site usa as fotos de banco de imagens do site antigo, só nas páginas internas. | Se houver fotos liberadas no futuro, substituir os arquivos em `assets/img/fotos/` mantendo os nomes. |
+| ℹ️ Decidido | **Contato.** Sem formulário: o atendimento é por telefone/WhatsApp (+55 11 4858.5773) e e-mail (horus@horusgrp.com.br). | Número e e-mail ficam no topo de `tools/build.py` (`PHONE`, `TEL`, `WHATSAPP`, `EMAIL`). Altere ali e rode o script. |
+| ⏳ Pendente | **Versões em inglês e espanhol.** Os links EN/ES apontam para o site antigo. | Traduzir as páginas quando o conteúdo em português estiver aprovado. |
+
+### Arquivos de logotipo a substituir
+
+| Arquivo | Onde aparece | Tamanho atual |
+| --- | --- | --- |
+| `assets/img/logo-horus-group.png` | Cabeçalho e rodapé de todas as páginas | 197 × 76 px |
+| `assets/img/logo-horus-prevention.jpg` | Início, Quem somos e Horus Prevention | 250 × 101 px |
+| `assets/img/logo-horus-risk.jpg` | Início, Quem somos e Horus Risk | 250 × 101 px |
+
+> Se os novos logos vierem em outro formato (por exemplo `.svg`), troque a extensão nas referências de `tools/build.py` e rode `python3 tools/build.py`.

@@ -84,40 +84,5 @@
     });
   }
 
-  // Formulário de contato: valida e abre o aplicativo de e-mail
-  var form = document.getElementById('contact-form');
-  if (form) {
-    var note = form.querySelector('.form-note');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = true;
-      form.querySelectorAll('[required]').forEach(function (field) {
-        var value = field.value.trim();
-        var valid = value !== '' && (field.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
-        field.classList.toggle('invalid', !valid);
-        field.setAttribute('aria-invalid', String(!valid));
-        if (!valid) ok = false;
-      });
-      if (!ok) {
-        note.textContent = 'Preencha nome, um e-mail válido e a mensagem.';
-        note.classList.add('error');
-        return;
-      }
-      var d = new FormData(form);
-      var body = [
-        'Nome: ' + d.get('nome'),
-        'Empresa: ' + d.get('empresa'),
-        'E-mail: ' + d.get('email'),
-        'Telefone: ' + d.get('telefone'),
-        '',
-        d.get('mensagem')
-      ].join('\n');
-      window.location.href = 'mailto:horus@horusgrp.com.br?subject=' +
-        encodeURIComponent('[Site] ' + d.get('assunto')) + '&body=' + encodeURIComponent(body);
-      note.classList.remove('error');
-      note.textContent = 'Abrimos o seu aplicativo de e-mail para concluir o envio. Obrigado!';
-    });
-  }
-
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
