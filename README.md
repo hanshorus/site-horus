@@ -4,6 +4,7 @@ Redesenho do site [horusgrp.com.br](https://www.horusgrp.com.br/br/), com o mesm
 (logotipo, azul da Horus Prevention e verde-água da Horus Risk) em um layout moderno e responsivo.
 
 Site estático (HTML, CSS e JavaScript puros), sem dependências nem etapa de build obrigatória.
+As fontes (Manrope e Inter, licença SIL OFL) ficam hospedadas em `assets/fonts`, sem chamadas ao Google Fonts.
 
 ## Páginas
 

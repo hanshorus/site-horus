@@ -20,7 +20,7 @@
   nav.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('click', function () { setMenu(false); });
   });
-  window.addEventListener('resize', function () { if (window.innerWidth > 980) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1024) setMenu(false); });
 
   // Submenus no mobile
   nav.querySelectorAll('.sub-toggle').forEach(function (btn) {
@@ -79,7 +79,7 @@
         titleEl.textContent = card.dataset.title;
         dateEl.textContent = card.dataset.date;
         play(card.dataset.video, true);
-        if (window.innerWidth <= 980) frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (window.innerWidth <= 1024) frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     });
   }

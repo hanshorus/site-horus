@@ -3,7 +3,8 @@
 
 Uso: python3 tools/build.py
 """
-import math, os
+import math
+import os
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -11,26 +12,27 @@ ICON = {
     "shield": '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
     "doc": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/>',
     "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
-    "server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
-    "handshake": '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a3 3 0 0 1 3.8-.4l.5.3a2 2 0 0 0 1.4.3L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+    "server": '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    "handshake": '<path d="M3 11l4-4 4 2 3-2 7 5"/><path d="M3 11v5l5 4 3-2 2 2 3-2 2 1 3-3"/><path d="m11 9 4 4"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     "trend": '<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
     "down": '<path d="m3 7 6 6 4-4 8 8"/><path d="M14 17h7v-7"/>',
-    "coins": '<circle cx="9" cy="9" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.4 18"/><path d="M8 7h2v4"/>',
-    "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    "coins": '<circle cx="9" cy="9" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.4 18"/>',
+    "lock": '<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     "refresh": '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "eye": '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     "book": '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     "map": '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
     "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 7 9 6 9-6"/>',
     "plug": '<path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>',
     "report": '<path d="M3 3v18h18"/><path d="M7 15l3-3 3 2 5-6"/>',
-    "briefcase": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+    "briefcase": '<rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
     "play": '<path d="M8 5v14l11-7z"/>',
     "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
 }
 
 
@@ -38,36 +40,7 @@ def icon(name, cls="icon"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICON[name]}</svg>'
 
 
-def iris_svg():
-    """Íris decorativa inspirada no olho do logotipo."""
-    lines = []
-    for i in range(96):
-        a = 2 * math.pi * i / 96
-        r1 = 62 + (i % 3) * 4
-        r2 = 150 - (i % 4) * 7
-        x1, y1 = 200 + r1 * math.cos(a), 200 + r1 * math.sin(a)
-        x2, y2 = 200 + r2 * math.cos(a), 200 + r2 * math.sin(a)
-        lines.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
-    return f'''<svg class="iris" viewBox="0 0 400 400" aria-hidden="true">
-  <defs>
-    <radialGradient id="irisFill" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#7cc4ee"/>
-      <stop offset=".55" stop-color="#1b86c8"/>
-      <stop offset="1" stop-color="#0b4f86"/>
-    </radialGradient>
-    <radialGradient id="irisGlow" cx="50%" cy="50%" r="50%">
-      <stop offset=".6" stop-color="#1b86c8" stop-opacity=".25"/>
-      <stop offset="1" stop-color="#1b86c8" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <circle cx="200" cy="200" r="200" fill="url(#irisGlow)"/>
-  <circle class="iris-ring" cx="200" cy="200" r="172" fill="#1d1b1c"/>
-  <circle cx="200" cy="200" r="156" fill="url(#irisFill)"/>
-  <g class="iris-lines" stroke="#ffffff" stroke-opacity=".28" stroke-width="2">{"".join(lines)}</g>
-  <circle cx="200" cy="200" r="58" fill="#1d1b1c"/>
-  <circle cx="226" cy="176" r="16" fill="#ffffff" fill-opacity=".9"/>
-</svg>'''
-
+ARROW = icon("arrow", "icon icon-arrow")
 
 NAV = [
     ("Horus Group", "quem-somos.html", "group", [
@@ -95,30 +68,25 @@ def header(active):
             subs = "".join(f'<li><a href="{h}">{l}</a></li>' for l, h in sub)
             items.append(
                 f'<li class="has-sub"><a href="{href}"{cur}>{label}</a>'
-                f'<button class="sub-toggle" aria-expanded="false" aria-label="Abrir submenu {label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
+                f'<button class="sub-toggle" aria-expanded="false" aria-label="Abrir submenu {label}">'
+                f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
                 f'<ul class="submenu">{subs}</ul></li>')
         else:
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     return f'''<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <span class="topbar-contact">
-        <a href="tel:+551148585773">{icon("phone")} +55 (11) 4858.5773</a>
-        <a href="mailto:horus@horusgrp.com.br">{icon("mail")} horus@horusgrp.com.br</a>
-      </span>
-      <span class="lang" aria-label="Idioma">
-        <a href="index.html" aria-current="true" lang="pt-BR">Português</a>
-        <a href="https://www.horusgrp.com.br/en" lang="en">English</a>
-        <a href="https://www.horusgrp.com.br/es" lang="es">Español</a>
-      </span>
-    </div>
-  </div>
   <div class="container header-inner">
     <a href="index.html" class="brand"><img src="assets/img/logo-horus-group.png" alt="Horus Group" width="197" height="76"></a>
     <nav class="main-nav" id="menu" aria-label="Navegação principal">
       <ul class="nav-list">{"".join(items)}</ul>
-      <a href="contato.html" class="btn btn-primary btn-sm nav-cta">Fale conosco</a>
+      <div class="nav-extra">
+        <span class="lang" aria-label="Idioma">
+          <a href="index.html" aria-current="true" lang="pt-BR" title="Português">PT</a>
+          <a href="https://www.horusgrp.com.br/en" lang="en" title="English">EN</a>
+          <a href="https://www.horusgrp.com.br/es" lang="es" title="Español">ES</a>
+        </span>
+        <a href="contato.html" class="btn btn-dark btn-sm">Fale conosco</a>
+      </div>
     </nav>
     <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </div>
@@ -129,7 +97,7 @@ FOOTER = f'''<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a href="index.html" class="brand"><img src="assets/img/logo-horus-group.png" alt="Horus Group" width="197" height="76" loading="lazy"></a>
-      <p>A Horus Group atua em todo o ciclo de prevenção à fraude, por meio da Horus Prevention e da Horus Risk.</p>
+      <p>Soluções em prevenção à fraude e gestão de risco, por meio da Horus Prevention e da Horus Risk.</p>
     </div>
     <div>
       <h2 class="footer-title">Horus Group</h2>
@@ -180,11 +148,10 @@ def page(filename, title, description, active, body, theme=""):
   <meta property="og:description" content="{description}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta name="theme-color" content="#1d1b1c">
+  <meta name="theme-color" content="#111315">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -201,36 +168,74 @@ def page(filename, title, description, active, body, theme=""):
         f.write(html)
 
 
-def page_hero(kicker, title, lead, crumbs, theme, image=None):
+def page_hero(kicker, title, lead, crumbs):
     trail = '<a href="index.html">Início</a>' + "".join(
-        f'<span aria-hidden="true">/</span>{c}' for c in crumbs)
-    img = f'<img class="page-hero-logo" src="{image}" alt="" width="250" height="101">' if image else ""
-    return f'''<section class="page-hero page-hero-{theme}">
-  <div class="container page-hero-inner">
-    <div class="reveal">
-      <nav class="breadcrumb" aria-label="Você está em">{trail}</nav>
-      <p class="eyebrow">{kicker}</p>
-      <h1>{title}</h1>
-      <p class="lead">{lead}</p>
-    </div>
-    {img}
+        f'<span aria-hidden="true">/</span><span>{c}</span>' for c in crumbs)
+    return f'''<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Você está em">{trail}</nav>
+    <p class="eyebrow">{kicker}</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
   </div>
 </section>'''
+
+
+def section_head(kicker, title, sub="", center=False):
+    s = f'<p class="section-sub">{sub}</p>' if sub else ""
+    return f'''<div class="section-head{" section-head-center" if center else ""} reveal">
+      <p class="eyebrow">{kicker}</p>
+      <h2>{title}</h2>
+      {s}
+    </div>'''
 
 
 def cta_band():
     return f'''<section class="cta-band">
-  <div class="container cta-inner reveal">
+  <div class="container cta-inner">
     <div>
       <h2>Vamos conversar sobre a sua operação?</h2>
-      <p>Fale com a Horus e conheça as soluções sob medida para o seu negócio.</p>
+      <p>Conheça as soluções sob medida da Horus para o seu negócio.</p>
     </div>
     <div class="cta-actions">
       <a href="contato.html" class="btn btn-light">Entre em contato</a>
-      <a href="tel:+551148585773" class="btn btn-outline-light">{icon("phone")} (11) 4858.5773</a>
+      <a href="tel:+551148585773" class="btn btn-outline-light">{icon("phone")} +55 (11) 4858.5773</a>
     </div>
   </div>
 </section>'''
+
+
+def check_list(items):
+    return '<ul class="checklist">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+def companies():
+    return f'''<div class="company-grid">
+      <article class="company-card company-prevention reveal">
+        <div class="company-logo"><img src="assets/img/logo-horus-prevention.jpg" alt="Horus Prevention — Soluções em prevenção à fraude" width="250" height="101" loading="lazy"></div>
+        <div class="company-body">
+          <h3>Gestão de risco para meios eletrônicos de pagamento</h3>
+          <p>Acompanha e identifica comportamentos suspeitos em transações no comércio eletrônico e com cartões no mundo físico.</p>
+          <p class="markets"><span>Mercados</span>Bancos · Telefonia móvel e fixa · Financeiras · Varejo · E&#8209;commerce · Adquirentes</p>
+        </div>
+        <div class="card-links">
+          <a href="horus-prevention.html" class="link-arrow">Sobre a Horus Prevention {ARROW}</a>
+          <a href="horus-prevention.html#prevencao-a-fraudes" class="link-arrow">Prevenção a Fraudes {ARROW}</a>
+        </div>
+      </article>
+      <article class="company-card company-risk reveal">
+        <div class="company-logo"><img src="assets/img/logo-horus-risk.jpg" alt="Horus Risk — Soluções em gestão de risco" width="250" height="101" loading="lazy"></div>
+        <div class="company-body">
+          <h3>Gestão de risco para a concessão de crédito</h3>
+          <p>Faz a análise prévia de propostas e documentações no ato da concessão de crédito, com mão de obra especializada e soluções sob medida.</p>
+          <p class="markets"><span>Mercados</span>Bancos · Financeiras · Consignado · Veículos</p>
+        </div>
+        <div class="card-links">
+          <a href="horus-risk.html" class="link-arrow">Sobre a Horus Risk {ARROW}</a>
+          <a href="horus-risk.html#produtos-e-servicos" class="link-arrow">Produtos e Serviços {ARROW}</a>
+        </div>
+      </article>
+    </div>'''
 
 
 CLIENTS = [
@@ -252,163 +257,136 @@ def clients_section():
     half = math.ceil(len(CLIENTS) / 2)
     rows = []
     for i, chunk in enumerate((CLIENTS[:half], CLIENTS[half:])):
-        logos = "".join(
-            f'<li><img src="assets/img/clientes/{k}.jpg" alt="{n}"></li>' for k, n in chunk)
-        dup = "".join(
-            f'<li aria-hidden="true"><img src="assets/img/clientes/{k}.jpg" alt=""></li>' for k, n in chunk)
+        logos = "".join(f'<li><img src="assets/img/clientes/{k}.jpg" alt="{n}"></li>' for k, n in chunk)
+        dup = "".join(f'<li aria-hidden="true"><img src="assets/img/clientes/{k}.jpg" alt=""></li>' for k, n in chunk)
         rows.append(f'<div class="marquee{" marquee-reverse" if i else ""}"><ul class="marquee-track">{logos}{dup}</ul></div>')
     return f'''<section class="section clients" id="clientes">
   <div class="container">
-    <div class="section-head section-head-center reveal">
-      <p class="eyebrow">Clientes</p>
-      <h2>Empresas que confiam na Horus</h2>
-      <p class="section-sub">Bancos, financeiras, varejo, e-commerce, adquirentes, companhias aéreas e meios de pagamento.</p>
-    </div>
+    {section_head("Clientes", "Empresas que confiam na Horus",
+                  "Bancos, financeiras, varejo, e-commerce, adquirentes, companhias aéreas e meios de pagamento.", center=True)}
   </div>
   <div class="marquee-wrap reveal">{"".join(rows)}</div>
 </section>'''
 
 
-MISSION_ITEMS_PREV = [
-    ("down", "Redução das perdas financeiras"),
-    ("coins", "Redução dos custos operacionais"),
-    ("trend", "Aumento de receita e rentabilidade"),
-]
-MISSION_ITEMS_RISK = [
-    ("shield", "Redução na entrada de propostas fraudulentas"),
-    ("coins", "Redução dos custos operacionais"),
-    ("trend", "Aumento de receita e rentabilidade"),
-]
-
-
 def mission(text, items):
-    lis = "".join(f'<li>{icon(i)}<span>{t}</span></li>' for i, t in items)
-    return f'''<section class="section mission">
+    rows = "".join(
+        f'<li><span class="mission-num">0{n}</span><span>{t}</span></li>' for n, t in enumerate(items, 1))
+    return f'''<section class="section section-alt mission">
   <div class="container mission-inner">
     <div class="reveal">
-      <p class="eyebrow eyebrow-light">Nossa missão</p>
+      <p class="eyebrow">Nossa missão</p>
       <h2>{text}</h2>
     </div>
-    <ul class="mission-list reveal">{lis}</ul>
+    <ol class="mission-list reveal">{rows}</ol>
   </div>
 </section>'''
 
 
+MISSION_PREV = ["Redução das perdas financeiras", "Redução dos custos operacionais", "Aumento de receita e rentabilidade"]
+MISSION_RISK = ["Redução na entrada de propostas fraudulentas", "Redução dos custos operacionais", "Aumento de receita e rentabilidade"]
+
 # ------------------------------------------------------------------ HOME
+SOLUTIONS = [
+    ("horus-prevention.html#consultoria", "Consultoria em prevenção a fraudes",
+     "Diagnóstico dos fluxos operacionais, plano de ação e suporte na implantação das ações corretivas."),
+    ("horus-prevention.html#gestao-terceirizada", "Gestão terceirizada de análise de fraudes",
+     "Equipes de detecção coordenadas por profissionais qualificados, com atividade 24 horas nos 7 dias por semana."),
+    ("horus-risk.html#produtos-e-servicos", "Serviços na concessão de crédito",
+     "Verificação e análise de fraude em propostas e documentos antes da aprovação do crédito."),
+    ("horus-prevention.html#treinamento", "Treinamento de prevenção à fraude",
+     "Capacitação para gestão interna, ponto de venda e concessão de crédito."),
+    ("horus-prevention.html#investigacao", "Investigação externa",
+     "Pessoal especializado e suporte jurídico pré e pós-investigação, em todo o território nacional."),
+]
+sol_rows = "".join(
+    f'''<li><a class="solution reveal" href="{h}"><span class="solution-num">0{i}</span>
+        <span class="solution-text"><strong>{t}</strong><span>{d}</span></span>{ARROW}</a></li>'''
+    for i, (h, t, d) in enumerate(SOLUTIONS, 1))
+
 home = f'''
 <section class="hero">
-  <div class="container hero-grid">
+  <div class="container">
     <div class="hero-copy reveal">
-      <p class="eyebrow">Prevenção à fraude &amp; gestão de risco</p>
-      <h1>Todo o ciclo de prevenção à fraude, <span class="hl">sob medida</span> para o seu negócio.</h1>
-      <p class="lead">A Horus Group elabora e desenvolve as melhores soluções para a implantação de operações,
-        customizando sistemas e processos de acordo com as necessidades de cada cliente.</p>
+      <p class="eyebrow">Prevenção à fraude e gestão de risco</p>
+      <h1>Atuamos em todo o ciclo de prevenção à fraude.</h1>
+      <p class="lead">Soluções sob medida para meios eletrônicos de pagamento e concessão de crédito, com profissionais
+        especializados, infraestrutura segura e sistemas e processos customizados para cada cliente.</p>
       <div class="hero-actions">
-        <a href="contato.html" class="btn btn-primary">Fale com um especialista</a>
-        <a href="quem-somos.html" class="btn btn-secondary">Conheça a Horus</a>
+        <a href="contato.html" class="btn btn-primary">Fale com a Horus</a>
+        <a href="#solucoes" class="btn btn-outline-light">Conheça as soluções</a>
       </div>
-      <ul class="hero-badges">
-        <li>{icon("clock")} Atividade 24h, 7 dias por semana</li>
-        <li>{icon("lock")} Controle de acesso físico e lógico</li>
-        <li>{icon("plug")} Opera com qualquer sistema</li>
-      </ul>
     </div>
-    <div class="hero-visual reveal">
-      {iris_svg()}
-      <div class="hero-chip hero-chip-1">{icon("shield")}<span><strong>Horus Prevention</strong>Soluções em prevenção à fraude</span></div>
-      <div class="hero-chip hero-chip-2">{icon("doc")}<span><strong>Horus Risk</strong>Soluções em gestão de risco</span></div>
+    <ul class="hero-facts reveal">
+      <li><strong>24 h · 7 dias</strong><span>Atividade ininterrupta de análise e monitoramento</span></li>
+      <li><strong>Acesso controlado</strong><span>Controle de acesso físico e lógico na operação</span></li>
+      <li><strong>Contingência</strong><span>Plano nos mesmos requisitos do site principal</span></li>
+      <li><strong>Qualquer sistema</strong><span>Operação adaptada à plataforma de cada cliente</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container intro">
+    <div class="reveal">
+      <p class="eyebrow">Quem somos</p>
+      <h2>Soluções customizadas de acordo com as necessidades de cada cliente.</h2>
+    </div>
+    <div class="intro-text reveal">
+      <p class="lead-dark">A Horus Group elabora e desenvolve as melhores soluções para a implantação de operações,
+        customizando sistemas e processos de acordo com as necessidades de cada cliente.</p>
+      <p>A companhia disponibiliza recursos específicos, tais como instalações modernas, suporte tecnológico e
+        soluções únicas para cada projeto, com o suporte de profissionais especializados.</p>
+      <a href="quem-somos.html" class="link-arrow">Conheça o Horus Group {ARROW}</a>
     </div>
   </div>
 </section>
 
-<section class="section" id="empresas">
+<section class="section section-alt" id="empresas">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">Empresas do grupo</p>
-      <h2>Duas empresas especializadas, um ciclo completo de proteção.</h2>
-    </div>
-    <div class="company-grid">
-      <article class="company-card company-prevention reveal">
-        <img src="assets/img/logo-horus-prevention.jpg" alt="Horus Prevention — Soluções em prevenção à fraude" width="250" height="101" loading="lazy">
-        <p>Acompanha e identifica comportamentos suspeitos em transações no comércio eletrônico e com cartões no mundo físico.
-          Especializada na gestão de risco para meios eletrônicos de pagamento.</p>
-        <ul class="tags"><li>Bancos</li><li>Telefonia móvel e fixa</li><li>Financeiras</li><li>Varejo</li><li>E-commerce</li><li>Adquirentes</li></ul>
-        <div class="card-links">
-          <a href="horus-prevention.html" class="link-arrow">Sobre a Horus Prevention</a>
-          <a href="horus-prevention.html#prevencao-a-fraudes" class="link-arrow">Prevenção a Fraudes</a>
-        </div>
-      </article>
-      <article class="company-card company-risk reveal">
-        <img src="assets/img/logo-horus-risk.jpg" alt="Horus Risk — Soluções em gestão de risco" width="250" height="101" loading="lazy">
-        <p>Faz a análise prévia de propostas e documentações no ato da concessão de crédito, com mão de obra especializada
-          e soluções sob medida para maximizar os resultados.</p>
-        <ul class="tags"><li>Bancos</li><li>Financeiras</li><li>Consignado</li><li>Veículos</li></ul>
-        <div class="card-links">
-          <a href="horus-risk.html" class="link-arrow">Sobre a Horus Risk</a>
-          <a href="horus-risk.html#produtos-e-servicos" class="link-arrow">Produtos e Serviços</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt" id="diferenciais">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">Nossos diferenciais</p>
-      <h2>Pessoas, estrutura e experiência a serviço da sua operação.</h2>
-    </div>
-    <div class="diff-grid">
-      <a class="diff-card reveal" href="diferenciais.html#profissionais">
-        <img src="assets/img/fotos/profissionais.jpg" alt="Equipe de profissionais da Horus" width="277" height="416" loading="lazy">
-        <div class="diff-body">
-          <span class="diff-icon">{icon("users")}</span>
-          <h3>Profissionais altamente qualificados</h3>
-          <p>A capacitação de nossos profissionais é a base de nosso negócio.</p>
-          <span class="link-arrow">Saiba mais</span>
-        </div>
-      </a>
-      <a class="diff-card reveal" href="diferenciais.html#infraestrutura">
-        <img src="assets/img/fotos/seguranca.jpg" alt="Cadeado sobre teclado representando segurança da informação" width="277" height="416" loading="lazy">
-        <div class="diff-body">
-          <span class="diff-icon">{icon("server")}</span>
-          <h3>Infraestrutura moderna</h3>
-          <p>Infraestrutura com alto nível de segurança e qualidade nas instalações.</p>
-          <span class="link-arrow">Saiba mais</span>
-        </div>
-      </a>
-      <a class="diff-card reveal" href="diferenciais.html#terceirizacao">
-        <img src="assets/img/fotos/operacao.jpg" alt="Analistas trabalhando na operação" width="277" height="416" loading="lazy">
-        <div class="diff-body">
-          <span class="diff-icon">{icon("handshake")}</span>
-          <h3>Experiência em terceirização</h3>
-          <p>O planejamento e a gestão compartilhada com nossos clientes são essenciais em nossos processos de terceirização.</p>
-          <span class="link-arrow">Saiba mais</span>
-        </div>
-      </a>
-    </div>
+    {section_head("Empresas do grupo", "Duas especialidades complementares.",
+                  "A Horus Group é composta pela Horus Prevention e pela Horus Risk.")}
+    {companies()}
   </div>
 </section>
 
 <section class="section" id="solucoes">
-  <div class="container">
-    <div class="section-head reveal">
+  <div class="container solutions">
+    <div class="solutions-head reveal">
       <p class="eyebrow">Produtos e serviços</p>
       <h2>Soluções para cada etapa da prevenção à fraude.</h2>
       <p class="section-sub">Do cadastramento do cliente ao monitoramento das transações e à recuperação de perdas.</p>
+      <a href="contato.html" class="btn btn-secondary">Fale com um especialista</a>
     </div>
-    <div class="service-grid">
-      <a class="service reveal" href="horus-prevention.html#consultoria">{icon("search")}<h3>Consultoria em prevenção a fraudes</h3><p>Diagnóstico, plano de ação e suporte à implantação das ações corretivas.</p></a>
-      <a class="service reveal" href="horus-prevention.html#gestao-terceirizada">{icon("eye")}<h3>Gestão terceirizada de análise de fraudes</h3><p>Equipes de detecção treinadas, infraestrutura segura e atividade 24x7.</p></a>
-      <a class="service reveal" href="horus-risk.html#produtos-e-servicos">{icon("doc")}<h3>Serviços na concessão de crédito</h3><p>Verificação e análise de fraude em propostas e documentos.</p></a>
-      <a class="service reveal" href="horus-prevention.html#treinamento">{icon("book")}<h3>Treinamento de prevenção à fraude</h3><p>Gestão interna, ponto de venda e concessão de crédito.</p></a>
-      <a class="service reveal" href="horus-prevention.html#investigacao">{icon("map")}<h3>Investigação externa</h3><p>Pessoal especializado, suporte jurídico e atendimento em todo o território nacional.</p></a>
-      <a class="service reveal" href="diferenciais.html#terceirizacao">{icon("report")}<h3>Informações gerenciais</h3><p>Análise transparente do trabalho realizado e de seus resultados.</p></a>
-    </div>
+    <ol class="solution-list">{sol_rows}</ol>
   </div>
 </section>
 
-{mission("Desenvolver as melhores soluções e serviços de prevenção a fraudes, com foco em:", MISSION_ITEMS_PREV)}
+<section class="section section-dark" id="diferenciais">
+  <div class="container">
+    {section_head("Nossos diferenciais", "Pessoas, estrutura e experiência a serviço da sua operação.")}
+    <div class="diff-grid">
+      <a class="diff reveal" href="diferenciais.html#profissionais">
+        {icon("users")}
+        <h3>Profissionais altamente qualificados</h3>
+        <p>A capacitação de nossos profissionais é a base de nosso negócio.</p>
+        <span class="link-arrow">Saiba mais {ARROW}</span>
+      </a>
+      <a class="diff reveal" href="diferenciais.html#infraestrutura">
+        {icon("server")}
+        <h3>Infraestrutura moderna</h3>
+        <p>Infraestrutura com alto nível de segurança e qualidade nas instalações.</p>
+        <span class="link-arrow">Saiba mais {ARROW}</span>
+      </a>
+      <a class="diff reveal" href="diferenciais.html#terceirizacao">
+        {icon("handshake")}
+        <h3>Experiência em terceirização</h3>
+        <p>O planejamento e a gestão compartilhada com nossos clientes são essenciais em nossos processos de terceirização.</p>
+        <span class="link-arrow">Saiba mais {ARROW}</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 {clients_section()}
 
@@ -420,7 +398,7 @@ page("index.html", "Horus Group | Prevenção à Fraude e Gestão de Risco",
 
 # ------------------------------------------------------------- QUEM SOMOS
 quem = f'''
-{page_hero("Quem somos", "Horus Group", "A Horus Group atua em todo o ciclo de prevenção à fraude.", ["Horus Group", "Quem somos"], "group")}
+{page_hero("Quem somos", "Horus Group", "A Horus Group atua em todo o ciclo de prevenção à fraude.", ["Horus Group", "Quem somos"])}
 
 <section class="section">
   <div class="container split">
@@ -435,7 +413,7 @@ quem = f'''
         <li>{icon("users")}<span><strong>Profissionais especializados</strong>Soluções únicas para cada projeto.</span></li>
       </ul>
     </div>
-    <figure class="photo-frame reveal">
+    <figure class="photo reveal">
       <img src="assets/img/fotos/equipe-analise.jpg" alt="Profissionais da Horus analisando informações" width="277" height="416">
     </figure>
   </div>
@@ -443,22 +421,8 @@ quem = f'''
 
 <section class="section section-alt">
   <div class="container">
-    <div class="section-head section-head-center reveal">
-      <p class="eyebrow">Empresas do grupo</p>
-      <h2>Conheça cada empresa e seus valores.</h2>
-    </div>
-    <div class="logo-pick">
-      <a href="horus-prevention.html" class="logo-pick-card logo-pick-prevention reveal">
-        <img src="assets/img/logo-horus-prevention.jpg" alt="Horus Prevention" width="250" height="101">
-        <span>Gestão de risco para meios eletrônicos de pagamento</span>
-        <span class="link-arrow">Conhecer</span>
-      </a>
-      <a href="horus-risk.html" class="logo-pick-card logo-pick-risk reveal">
-        <img src="assets/img/logo-horus-risk.jpg" alt="Horus Risk" width="250" height="101">
-        <span>Gestão de risco para a concessão de crédito</span>
-        <span class="link-arrow">Conhecer</span>
-      </a>
-    </div>
+    {section_head("Empresas do grupo", "Conheça cada empresa e seus valores.")}
+    {companies()}
   </div>
 </section>
 
@@ -466,11 +430,11 @@ quem = f'''
 '''
 page("quem-somos.html", "Quem somos | Horus Group",
      "A Horus Group atua em todo o ciclo de prevenção à fraude e é composta pela Horus Prevention e pela Horus Risk.",
-     "group", quem, "group")
+     "group", quem)
 
 # ----------------------------------------------------------- DIFERENCIAIS
 dif = f'''
-{page_hero("Nossos diferenciais", "Por que a Horus", "Profissionais altamente qualificados, infraestrutura moderna e experiência em terceirização.", ["Horus Group", "Nossos diferenciais"], "group")}
+{page_hero("Nossos diferenciais", "Pessoas, estrutura e experiência", "Profissionais altamente qualificados, infraestrutura moderna e experiência em terceirização.", ["Horus Group", "Nossos diferenciais"])}
 
 <nav class="subnav" aria-label="Diferenciais">
   <div class="container subnav-inner">
@@ -481,8 +445,8 @@ dif = f'''
 </nav>
 
 <section class="section feature-row" id="profissionais">
-  <div class="container split split-center">
-    <figure class="photo-frame reveal"><img src="assets/img/fotos/profissionais.jpg" alt="Equipe de profissionais da Horus" width="277" height="416" loading="lazy"></figure>
+  <div class="container split split-center split-photo-left">
+    <figure class="photo reveal"><img src="assets/img/fotos/profissionais.jpg" alt="Equipe de profissionais da Horus" width="277" height="416" loading="lazy"></figure>
     <div class="prose reveal">
       <p class="eyebrow">01 · Pessoas</p>
       <h2>Profissionais altamente qualificados</h2>
@@ -494,8 +458,7 @@ dif = f'''
 </section>
 
 <section class="section section-alt feature-row" id="infraestrutura">
-  <div class="container split split-center split-reverse">
-    <figure class="photo-frame reveal"><img src="assets/img/fotos/seguranca.jpg" alt="Cadeado sobre teclado representando segurança" width="277" height="416" loading="lazy"></figure>
+  <div class="container split split-center split-photo-right">
     <div class="prose reveal">
       <p class="eyebrow">02 · Estrutura</p>
       <h2>Infraestrutura moderna</h2>
@@ -507,12 +470,13 @@ dif = f'''
         <li>{icon("chart")}<span><strong>Rápido acréscimo de Posições de Análise</strong>Atendendo à demanda dos clientes a qualquer momento, inclusive em períodos sazonais.</span></li>
       </ul>
     </div>
+    <figure class="photo reveal"><img src="assets/img/fotos/seguranca.jpg" alt="Cadeado sobre teclado representando segurança" width="277" height="416" loading="lazy"></figure>
   </div>
 </section>
 
 <section class="section feature-row" id="terceirizacao">
-  <div class="container split split-center">
-    <figure class="photo-frame reveal"><img src="assets/img/fotos/operacao.jpg" alt="Analistas da Horus na operação" width="277" height="416" loading="lazy"></figure>
+  <div class="container split split-center split-photo-left">
+    <figure class="photo reveal"><img src="assets/img/fotos/operacao.jpg" alt="Analistas da Horus na operação" width="277" height="416" loading="lazy"></figure>
     <div class="prose reveal">
       <p class="eyebrow">03 · Experiência</p>
       <h2>Experiência em terceirização</h2>
@@ -528,18 +492,23 @@ dif = f'''
 '''
 page("diferenciais.html", "Nossos diferenciais | Horus Group",
      "Profissionais altamente qualificados, infraestrutura moderna com alto nível de segurança e grande experiência em terceirização.",
-     "group", dif, "group")
+     "group", dif)
 
 
 # -------------------------------------------------------------- PREVENTION
-def check_list(items):
-    return '<ul class="checklist">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+def company_aside(logo, alt, markets):
+    lis = "".join(f"<li>{m}</li>" for m in markets)
+    return f'''<aside class="company-aside reveal">
+      <img src="{logo}" alt="{alt}" width="250" height="101">
+      <h2 class="aside-title">Mercados de atuação</h2>
+      <ul class="aside-list">{lis}</ul>
+    </aside>'''
 
 
 prev = f'''
 {page_hero("Soluções em prevenção à fraude", "Horus Prevention",
-           "Especializada na gestão de risco para meios eletrônicos de pagamento, com soluções sob medida para maximizar os resultados.",
-           ["Horus Prevention"], "prevention", "assets/img/logo-horus-prevention.jpg")}
+           "Gestão de risco para meios eletrônicos de pagamento, com soluções sob medida para maximizar os resultados.",
+           ["Horus Prevention"])}
 
 <section class="section">
   <div class="container split">
@@ -548,22 +517,16 @@ prev = f'''
       <p>A Horus elabora e desenvolve as melhores soluções para implantação de suas operações, customizando seus sistemas e processos de acordo com as necessidades de cada cliente.</p>
       <p>Disponibilizamos recursos específicos para cada cliente, tais como: instalações modernas, suporte tecnológico e soluções específicas para cada projeto, com o suporte de profissionais especializados.</p>
     </div>
-    <aside class="side-card reveal">
-      <h2 class="side-title">Mercados de atuação</h2>
-      <ul class="tags tags-lg"><li>Bancos</li><li>Telefonia móvel e fixa</li><li>Financeiras</li><li>Varejo</li><li>E-commerce</li><li>Adquirentes</li><li>Entre outros</li></ul>
-    </aside>
+    {company_aside("assets/img/logo-horus-prevention.jpg", "Horus Prevention — Soluções em prevenção à fraude",
+                   ["Bancos", "Telefonia móvel e fixa", "Financeiras", "Varejo", "E-commerce", "Adquirentes", "Entre outros"])}
   </div>
 </section>
 
-{mission("Desenvolver as melhores soluções e serviços de prevenção a fraudes para o setor de meio eletrônico de pagamento, com foco em:", MISSION_ITEMS_PREV)}
+{mission("Desenvolver as melhores soluções e serviços de prevenção a fraudes para o setor de meio eletrônico de pagamento, com foco em:", MISSION_PREV)}
 
 <section class="section" id="prevencao-a-fraudes">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">Prevenção a Fraudes</p>
-      <h2>Consultoria em prevenção a fraudes</h2>
-    </div>
-
+    {section_head("Prevenção a Fraudes", "Consultoria em prevenção a fraudes")}
     <div class="split split-top" id="consultoria">
       <div class="reveal">
         <h3 class="h-sub">Objetivos do trabalho</h3>
@@ -584,10 +547,7 @@ prev = f'''
 
 <section class="section section-alt" id="servicos">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">Serviços de prevenção à fraude</p>
-      <h2>Operação, capacitação e investigação.</h2>
-    </div>
+    {section_head("Serviços de prevenção à fraude", "Operação, capacitação e investigação.")}
 
     <article class="service-detail reveal" id="gestao-terceirizada">
       <div class="sd-head">{icon("eye")}<h3>Gestão terceirizada de análise de fraudes</h3></div>
@@ -610,7 +570,7 @@ prev = f'''
     <div class="two-col">
       <article class="service-detail reveal" id="treinamento">
         <div class="sd-head">{icon("book")}<h3>Treinamento de prevenção à fraude</h3></div>
-        <ul class="tags tags-lg"><li>Gestão interna</li><li>Ponto de venda</li><li>Concessão de crédito</li></ul>
+        {check_list(["Gestão interna", "Ponto de venda", "Concessão de crédito"])}
       </article>
       <article class="service-detail reveal" id="investigacao">
         <div class="sd-head">{icon("map")}<h3>Investigação externa</h3></div>
@@ -629,10 +589,23 @@ page("horus-prevention.html", "Horus Prevention | Prevenção a Fraudes",
      "prevention", prev, "prevention")
 
 # -------------------------------------------------------------------- RISK
+RISK_ITEMS = [
+    ("users", "Profissionais treinados e altamente qualificados para verificar e analisar fraudes de propostas e documentos."),
+    ("shield", "Infraestrutura com alto nível de segurança."),
+    ("lock", "Controle de acesso físico e lógico."),
+    ("refresh", "Plano de contingência."),
+    ("chart", "Capacidade para um rápido acréscimo de Posições de Análise."),
+    ("eye", "Atividade de Monitoramento da Operação e Gestão da Qualidade."),
+    ("report", "Informações gerenciais que permitem ao cliente uma análise transparente do trabalho realizado e de seus resultados."),
+    ("clock", "Atividade 24 horas nos 7 dias da semana."),
+    ("plug", "Opera com qualquer sistema."),
+]
+risk_items = "".join(f'<li class="reveal">{icon(i)}<p>{t}</p></li>' for i, t in RISK_ITEMS)
+
 risk = f'''
 {page_hero("Soluções em gestão de risco", "Horus Risk",
-           "Especializada na gestão de risco para a concessão de crédito, com mão de obra especializada e soluções sob medida.",
-           ["Horus Risk"], "risk", "assets/img/logo-horus-risk.jpg")}
+           "Gestão de risco para a concessão de crédito, com mão de obra especializada e soluções sob medida.",
+           ["Horus Risk"])}
 
 <section class="section">
   <div class="container split">
@@ -641,33 +614,18 @@ risk = f'''
       <p>A Horus elabora e desenvolve as melhores soluções para a implantação de suas operações, customizando seus sistemas e processos de acordo com as necessidades de cada cliente.</p>
       <p>Para cada cliente disponibilizamos recursos específicos, tais como: instalações modernas, suporte tecnológico e soluções específicas para cada projeto, com o suporte de profissionais especializados.</p>
     </div>
-    <aside class="side-card reveal">
-      <h2 class="side-title">Mercados de atuação</h2>
-      <ul class="tags tags-lg"><li>Bancos</li><li>Financeiras</li><li>Consignado</li><li>Veículos</li><li>Entre outros</li></ul>
-    </aside>
+    {company_aside("assets/img/logo-horus-risk.jpg", "Horus Risk — Soluções em gestão de risco",
+                   ["Bancos", "Financeiras", "Consignado", "Veículos", "Entre outros"])}
   </div>
 </section>
 
-{mission("Desenvolver as melhores soluções e análise de propostas e de documentos na concessão de crédito de diversos segmentos, com foco em:", MISSION_ITEMS_RISK)}
+{mission("Desenvolver as melhores soluções e análise de propostas e de documentos na concessão de crédito de diversos segmentos, com foco em:", MISSION_RISK)}
 
 <section class="section" id="produtos-e-servicos">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">Produtos e Serviços</p>
-      <h2>Serviços na concessão de crédito</h2>
-      <p class="section-sub">Gestão terceirizada de verificação e análise de fraude nas propostas de concessão de crédito.</p>
-    </div>
-    <div class="risk-grid">
-      <div class="risk-item reveal">{icon("users")}<p>Profissionais treinados e altamente qualificados para verificar e analisar fraudes de propostas e documentos.</p></div>
-      <div class="risk-item reveal">{icon("shield")}<p>Infraestrutura com alto nível de segurança.</p></div>
-      <div class="risk-item reveal">{icon("lock")}<p>Controle de acesso físico e lógico.</p></div>
-      <div class="risk-item reveal">{icon("refresh")}<p>Plano de contingência.</p></div>
-      <div class="risk-item reveal">{icon("chart")}<p>Capacidade para um rápido acréscimo de Posições de Análise.</p></div>
-      <div class="risk-item reveal">{icon("eye")}<p>Atividade de Monitoramento da Operação e Gestão da Qualidade.</p></div>
-      <div class="risk-item reveal">{icon("report")}<p>Informações gerenciais que permitem ao cliente uma análise transparente do trabalho realizado e de seus resultados.</p></div>
-      <div class="risk-item reveal">{icon("clock")}<p>Atividade 24 horas nos 7 dias da semana.</p></div>
-      <div class="risk-item reveal">{icon("plug")}<p>Opera com qualquer sistema.</p></div>
-    </div>
+    {section_head("Produtos e Serviços", "Serviços na concessão de crédito",
+                  "Gestão terceirizada de verificação e análise de fraude nas propostas de concessão de crédito.")}
+    <ul class="risk-grid">{risk_items}</ul>
   </div>
 </section>
 
@@ -696,11 +654,11 @@ vid_cards = "".join(
     for i, (v, d, t) in enumerate(VIDEOS))
 v0 = VIDEOS[0]
 mm = f'''
-{page_hero("Multimídia", "Horus na mídia", "Reportagens e entrevistas sobre prevenção a fraudes, clonagem de cartões e segurança.", ["Multimídia"], "group")}
+{page_hero("Multimídia", "Horus na mídia", "Reportagens e entrevistas sobre prevenção a fraudes, clonagem de cartões e segurança.", ["Multimídia"])}
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><p class="eyebrow">Vídeos</p><h2>Reportagens em TV</h2></div>
+    {section_head("Vídeos", "Reportagens em TV")}
     <div class="video-layout">
       <div class="video-main reveal">
         <div class="video-frame" id="video-frame" data-video="{v0[0]}">
@@ -718,10 +676,10 @@ mm = f'''
 
 <section class="section section-alt">
   <div class="container">
-    <div class="section-head reveal"><p class="eyebrow">Áudio</p><h2>Entrevistas em rádio</h2></div>
+    {section_head("Áudio", "Entrevistas em rádio")}
     <div class="audio-grid">
       <article class="audio-card reveal">
-        <span class="audio-icon">{icon("mic")}</span>
+        {icon("mic")}
         <div>
           <h3>Entrevista de Eduardo Daghum, presidente da Horus, à Rádio BandNews FM</h3>
           <p class="muted">26/04/2012 · por BandNews FM</p>
@@ -729,7 +687,7 @@ mm = f'''
         </div>
       </article>
       <article class="audio-card reveal">
-        <span class="audio-icon">{icon("mic")}</span>
+        {icon("mic")}
         <div>
           <h3>Rádio Record — Segurança total na internet</h3>
           <p class="muted">Rádio Record</p>
@@ -744,24 +702,25 @@ mm = f'''
 '''
 page("multimidia.html", "Multimídia | Horus Group",
      "Reportagens em TV e entrevistas em rádio com a Horus sobre prevenção a fraudes, clonagem de cartões e segurança.",
-     "multimidia", mm, "group")
+     "multimidia", mm)
 
 # ----------------------------------------------------------------- CONTATO
 ct = f'''
-{page_hero("Contato", "Fale com a Horus", "Envie sua mensagem e nossa equipe retornará o contato.", ["Contato"], "group")}
+{page_hero("Contato", "Fale com a Horus", "Envie sua mensagem e nossa equipe retornará o contato.", ["Contato"])}
 
 <section class="section">
   <div class="container contact-grid">
     <div class="reveal">
+      <h2 class="h-sub">Atendimento</h2>
       <ul class="contact-list">
         <li>{icon("phone")}<div><span>Telefone</span><a href="tel:+551148585773">+55 (11) 4858.5773</a></div></li>
         <li>{icon("mail")}<div><span>E-mail</span><a href="mailto:horus@horusgrp.com.br">horus@horusgrp.com.br</a></div></li>
       </ul>
       <div class="careers-card">
-        <span class="careers-icon">{icon("briefcase")}</span>
-        <h2>Trabalhe conosco</h2>
+        <p class="eyebrow">Trabalhe conosco</p>
+        <h2>Faça parte da nossa equipe</h2>
         <p>Para fazer parte de nossa equipe, basta enviar seu currículo para o e-mail:</p>
-        <a href="mailto:rh@horusgrp.com.br?subject=Curr%C3%ADculo" class="btn btn-secondary">rh@horusgrp.com.br</a>
+        <a href="mailto:rh@horusgrp.com.br?subject=Curr%C3%ADculo" class="link-arrow">rh@horusgrp.com.br {ARROW}</a>
       </div>
     </div>
 
@@ -772,7 +731,7 @@ ct = f'''
       <label>Empresa<input type="text" name="empresa" autocomplete="organization"></label>
       <div class="field-row">
         <label>E-mail *<input type="email" name="email" autocomplete="email" required></label>
-        <label>Telefone<input type="tel" name="telefone" autocomplete="tel" placeholder="(11) 0000-0000"></label>
+        <label>Telefone<input type="tel" name="telefone" autocomplete="tel"></label>
       </div>
       <label>Assunto
         <select name="assunto">
@@ -791,6 +750,6 @@ ct = f'''
 '''
 page("contato.html", "Contato | Horus Group",
      "Entre em contato com a Horus Group: +55 (11) 4858.5773 · horus@horusgrp.com.br. Trabalhe conosco: rh@horusgrp.com.br.",
-     "contato", ct, "group")
+     "contato", ct)
 
 print("ok")
