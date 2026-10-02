@@ -1,22 +1,24 @@
 # Horus Group — novo site
 
 Redesenho do site [horusgrp.com.br](https://www.horusgrp.com.br/br/), com o mesmo conteúdo e a mesma identidade visual
-(logotipo, azul da Horus Prevention e verde-água da Horus Risk) em um layout moderno e responsivo.
+(logotipo, azul da Horus Prevention e verde-água da Horus Risk), em português, inglês e espanhol.
 
-Site estático (HTML, CSS e JavaScript puros), sem dependências nem etapa de build obrigatória.
-As fontes (Manrope e Inter, licença SIL OFL) ficam hospedadas em `assets/fonts`, sem chamadas ao Google Fonts.
+Site estático (HTML, CSS e JavaScript puros), sem dependências para hospedar.
+As fontes (Manrope e Inter, licença SIL OFL) ficam em `assets/fonts`, sem chamadas ao Google Fonts.
 
 ## Páginas
 
-| Arquivo | Conteúdo (página original) |
-| --- | --- |
-| `index.html` | Início: empresas do grupo, diferenciais, serviços, missão e clientes |
-| `quem-somos.html` | Horus Group (`quemsomos.php`) |
-| `diferenciais.html` | Profissionais, infraestrutura e terceirização (`proposta_*.php`) |
-| `horus-prevention.html` | Horus Prevention + Prevenção a Fraudes (`grupo_prevention*.php`) |
-| `horus-risk.html` | Horus Risk + Produtos e Serviços (`grupo_risk*.php`) |
-| `multimidia.html` | Vídeos e entrevistas em rádio (`multimidia.php`) |
-| `contato.html` | Contato e Trabalhe conosco (`contato.php`) |
+| Página | Português (`/`) | Inglês (`/en/`) | Espanhol (`/es/`) | Página original |
+| --- | --- | --- | --- | --- |
+| Início | `index.html` | `index.html` | `index.html` | `index.php` |
+| Quem somos | `quem-somos.html` | `about.html` | `quienes-somos.html` | `quemsomos.php` |
+| Diferenciais | `diferenciais.html` | `differentiators.html` | `diferenciales.html` | `proposta_*.php` |
+| Horus Prevention | `horus-prevention.html` | `horus-prevention.html` | `horus-prevention.html` | `grupo_prevention*.php` |
+| Horus Risk | `horus-risk.html` | `horus-risk.html` | `horus-risk.html` | `grupo_risk*.php` |
+| Multimídia | `multimidia.html` | `multimedia.html` | `multimedia.html` | `multimidia.php` |
+| Contato | `contato.html` | `contact.html` | `contacto.html` | `contato.php` |
+
+Também são gerados `sitemap.xml`, `robots.txt` e `br/index.html`, que redireciona o endereço antigo `/br/` para a nova página inicial.
 
 ## Como visualizar
 
@@ -29,30 +31,45 @@ python3 -m http.server 8000
 
 ## Editando
 
-Cabeçalho, rodapé e conteúdo das páginas são gerados por `tools/build.py`, para que o menu e o rodapé
-fiquem iguais em todas as páginas. Edite o script e rode:
+| O que mudar | Onde |
+| --- | --- |
+| Textos (nos três idiomas), telefone, e-mail, vídeos e clientes | `tools/content.py` |
+| Estrutura das páginas, cabeçalho, rodapé, sitemap | `tools/build.py` |
+| Visual | `assets/css/style.css` |
+| Comportamento (menu, animações, player de vídeos, pausa do carrossel) | `assets/js/main.js` |
+
+Depois de editar `tools/content.py` ou `tools/build.py`, gere as páginas de novo (requer só Python 3):
 
 ```sh
 python3 tools/build.py
 ```
 
-Estilos em `assets/css/style.css`; comportamento (menu mobile, animações, player de vídeos, formulário)
-em `assets/js/main.js`.
+Não edite os arquivos `.html` diretamente: eles são sobrescritos pelo script.
+
+## Antes de publicar
+
+- **Endereço do site.** Links canônicos, `hreflang`, `sitemap.xml` e imagens de compartilhamento usam
+  `SITE_URL = "https://www.horusgrp.com.br"` (topo de `tools/content.py`). Se o site for publicado em outro
+  endereço, altere ali e rode o script.
+- **Revisão das traduções.** As versões em inglês e espanhol foram traduzidas a partir do texto em português.
+  Recomenda-se uma revisão por um falante nativo antes da publicação.
+- **Imagens de compartilhamento** (`assets/img/og-image-pt.png`, `-en.png`, `-es.png`): aparecem quando o link
+  é enviado no WhatsApp, LinkedIn etc. Se a frase principal mudar, as imagens precisam ser refeitas.
 
 ## Pendências
 
 | Status | Item | Como resolver |
 | :---: | --- | --- |
-| ⏳ Pendente | **Logotipos em melhor resolução.** Os atuais vieram do site antigo e são pequenos (o do Horus Group tem 197 × 76 px), por isso ficam levemente borrados em telas de alta resolução. | Receber os logos em SVG (ideal) ou PNG com fundo transparente, com pelo menos 600 px de largura, e substituir os arquivos abaixo **mantendo os mesmos nomes**. Nenhuma outra alteração é necessária. |
-| ℹ️ Decidido | **Fotos.** Fotos reais da operação não podem ser usadas no momento (NDA). O site usa as fotos de banco de imagens do site antigo, só nas páginas internas. | Se houver fotos liberadas no futuro, substituir os arquivos em `assets/img/fotos/` mantendo os nomes. |
-| ℹ️ Decidido | **Contato.** Sem formulário: o atendimento é por telefone/WhatsApp (+55 11 4858.5773) e e-mail (horus@horusgrp.com.br). | Número e e-mail ficam no topo de `tools/build.py` (`PHONE`, `TEL`, `WHATSAPP`, `EMAIL`). Altere ali e rode o script. |
-| ⏳ Pendente | **Versões em inglês e espanhol.** Os links EN/ES apontam para o site antigo. | Traduzir as páginas quando o conteúdo em português estiver aprovado. |
+| ⏳ Pendente | **Logotipos em melhor resolução.** Os atuais vieram do site antigo e são pequenos (o do Horus Group tem 197 × 76 px), por isso ficam levemente borrados em telas de alta resolução. | Receber os logos em SVG (ideal) ou PNG com fundo transparente, com pelo menos 600 px de largura, substituir os arquivos abaixo **mantendo os mesmos nomes** e rodar `python3 tools/build.py` (para atualizar as dimensões nas páginas). |
+| ℹ️ Decidido | **Fotos.** Fotos reais da operação não podem ser usadas no momento (NDA). O site usa as fotos de banco de imagens do site antigo, só nas páginas internas. | Se houver fotos liberadas no futuro, substituir os arquivos em `assets/img/fotos/` mantendo os nomes e rodar o script. |
+| ℹ️ Decidido | **Contato.** Sem formulário: atendimento por telefone/WhatsApp (+55 11 4858.5773) e e-mail (horus@horusgrp.com.br), com botão flutuante de WhatsApp em todas as páginas. | Número e e-mails ficam no topo de `tools/content.py`. |
+| ℹ️ Decidido | **Multimídia.** Vídeos e áudios estão em português; as versões EN/ES avisam isso. | — |
 
 ### Arquivos de logotipo a substituir
 
 | Arquivo | Onde aparece | Tamanho atual |
 | --- | --- | --- |
-| `assets/img/logo-horus-group.png` | Cabeçalho e rodapé de todas as páginas | 197 × 76 px |
+| `assets/img/logo-horus-group.png` | Cabeçalho e rodapé de todas as páginas, imagens de compartilhamento | 197 × 76 px |
 | `assets/img/logo-horus-prevention.jpg` | Início, Quem somos e Horus Prevention | 250 × 101 px |
 | `assets/img/logo-horus-risk.jpg` | Início, Quem somos e Horus Risk | 250 × 101 px |
 

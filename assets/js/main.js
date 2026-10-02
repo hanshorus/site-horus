@@ -12,7 +12,7 @@
   function setMenu(open) {
     nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
     document.body.style.overflow = open ? 'hidden' : '';
   }
   toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
@@ -81,6 +81,19 @@
         play(card.dataset.video, true);
         if (window.innerWidth <= 1024) frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+    });
+  }
+
+  // Pausar / retomar o carrossel de clientes
+  var marqueeBtn = document.querySelector('.marquee-toggle');
+  if (marqueeBtn) {
+    var wrap = document.querySelector('.marquee-wrap');
+    var label = marqueeBtn.querySelector('span');
+    marqueeBtn.addEventListener('click', function () {
+      var paused = marqueeBtn.getAttribute('aria-pressed') !== 'true';
+      marqueeBtn.setAttribute('aria-pressed', String(paused));
+      wrap.classList.toggle('is-paused', paused);
+      label.textContent = paused ? marqueeBtn.dataset.labelPlay : marqueeBtn.dataset.labelPause;
     });
   }
 
