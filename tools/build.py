@@ -94,6 +94,11 @@ class Ctx:
     def href(self, key, anchor=""):
         return self.L["slugs"][key] + (f"#{anchor}" if anchor else "")
 
+    def logo(self, name):
+        """Logo da empresa com o subtítulo no idioma da página (ex.: logo-horus-risk-en.jpg)."""
+        suffix = "" if self.L["code"] == "pt" else "-" + self.L["code"]
+        return f"img/logo-horus-{name}{suffix}.jpg"
+
     def img(self, path, alt, lazy=True, cls=""):
         w, h = image_size(os.path.join(OUT, "assets", path))
         c = f' class="{cls}"' if cls else ""
@@ -349,7 +354,7 @@ def companies(c):
     C, nav, ui = c.L["companies"], c.nav, c.ui
     return f'''<div class="company-grid">
       <article class="company-card company-prevention reveal">
-        <div class="company-logo">{c.img("img/logo-horus-prevention.jpg", C["prev_alt"])}</div>
+        <div class="company-logo">{c.img(c.logo("prevention"), C["prev_alt"])}</div>
         <div class="company-body">
           <h3>{C["prev_title"]}</h3>
           <p>{C["prev_text"]}</p>
@@ -361,7 +366,7 @@ def companies(c):
         </div>
       </article>
       <article class="company-card company-risk reveal">
-        <div class="company-logo">{c.img("img/logo-horus-risk.jpg", C["risk_alt"])}</div>
+        <div class="company-logo">{c.img(c.logo("risk"), C["risk_alt"])}</div>
         <div class="company-body">
           <h3>{C["risk_title"]}</h3>
           <p>{C["risk_text"]}</p>
@@ -612,7 +617,7 @@ def build_prevention(c):
       <p class="lead-dark">{P["text_lead"]}</p>
       {paras}
     </div>
-    {company_aside(c, "img/logo-horus-prevention.jpg", c.L["companies"]["prev_alt"], c.L["companies"]["prev_markets"])}
+    {company_aside(c, c.logo("prevention"), c.L["companies"]["prev_alt"], c.L["companies"]["prev_markets"])}
   </div>
 </section>
 
@@ -681,7 +686,7 @@ def build_risk(c):
       <p class="lead-dark">{P["text_lead"]}</p>
       {paras}
     </div>
-    {company_aside(c, "img/logo-horus-risk.jpg", c.L["companies"]["risk_alt"], c.L["companies"]["risk_markets"])}
+    {company_aside(c, c.logo("risk"), c.L["companies"]["risk_alt"], c.L["companies"]["risk_markets"])}
   </div>
 </section>
 
