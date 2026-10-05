@@ -51,8 +51,8 @@ Não edite os arquivos `.html` diretamente: eles são sobrescritos pelo script.
 - **Endereço do site.** Links canônicos, `hreflang`, `sitemap.xml` e imagens de compartilhamento usam
   `SITE_URL = "https://www.horusgrp.com.br"` (topo de `tools/content.py`). Se o site for publicado em outro
   endereço, altere ali e rode o script.
-- **Revisão das traduções.** As versões em inglês e espanhol foram traduzidas a partir do texto em português.
-  Recomenda-se uma revisão por um falante nativo antes da publicação.
+- **Traduções.** As versões em inglês e espanhol foram traduzidas a partir do texto em português e conferidas
+  (nada ficou sem traduzir). Uma revisão por falante nativo é opcional.
 - **Imagens de compartilhamento** (`assets/img/og-image-pt.png`, `-en.png`, `-es.png`): aparecem quando o link
   é enviado no WhatsApp, LinkedIn etc. Se a frase principal mudar, as imagens precisam ser refeitas.
 
@@ -60,17 +60,17 @@ Não edite os arquivos `.html` diretamente: eles são sobrescritos pelo script.
 
 | Status | Item | Como resolver |
 | :---: | --- | --- |
-| ⏳ Pendente | **Logotipos em melhor resolução.** Os atuais vieram do site antigo e são pequenos (o do Horus Group tem 197 × 76 px), por isso ficam levemente borrados em telas de alta resolução. | Receber os logos em SVG (ideal) ou PNG com fundo transparente, com pelo menos 600 px de largura, substituir os arquivos abaixo **mantendo os mesmos nomes** e rodar `python3 tools/build.py` (para atualizar as dimensões nas páginas). |
+| ✅ Melhorado | **Logotipos em melhor resolução.** Os logos do site antigo eram pequenos (o do Horus Group tinha 197 × 76 px). Foram ampliados 4× com IA (Real-ESRGAN) e ficam nítidos em telas de alta resolução. Ainda não são vetoriais. | Se a empresa tiver os arquivos originais (SVG, ou PNG com fundo transparente), substituir os arquivos abaixo **mantendo os mesmos nomes** e rodar `python3 tools/build.py` (para atualizar as dimensões nas páginas). |
 | ℹ️ Decidido | **Fotos.** Fotos reais da operação não podem ser usadas no momento (NDA). O site usa as fotos de banco de imagens do site antigo, só nas páginas internas. | Se houver fotos liberadas no futuro, substituir os arquivos em `assets/img/fotos/` mantendo os nomes e rodar o script. |
 | ℹ️ Decidido | **Contato.** Sem formulário: atendimento por telefone/WhatsApp (+55 11 4858.5773) e e-mail (horus@horusgrp.com.br), com botão flutuante de WhatsApp em todas as páginas. | Número e e-mails ficam no topo de `tools/content.py`. |
 | ℹ️ Decidido | **Multimídia.** Vídeos e áudios estão em português; as versões EN/ES avisam isso. | — |
 
-### Arquivos de logotipo a substituir
+### Arquivos de logotipo
 
 | Arquivo | Onde aparece | Tamanho atual |
 | --- | --- | --- |
-| `assets/img/logo-horus-group.png` | Cabeçalho e rodapé de todas as páginas, imagens de compartilhamento | 197 × 76 px |
-| `assets/img/logo-horus-prevention.jpg` | Início, Quem somos e Horus Prevention | 250 × 101 px |
-| `assets/img/logo-horus-risk.jpg` | Início, Quem somos e Horus Risk | 250 × 101 px |
+| `assets/img/logo-horus-group.png` | Cabeçalho e rodapé de todas as páginas, imagens de compartilhamento | 600 × 231 px |
+| `assets/img/logo-horus-prevention.jpg` | Início, Quem somos e Horus Prevention | 1000 × 404 px |
+| `assets/img/logo-horus-risk.jpg` | Início, Quem somos e Horus Risk | 1000 × 404 px |
 
 > Se os novos logos vierem em outro formato (por exemplo `.svg`), troque a extensão nas referências de `tools/build.py` e rode `python3 tools/build.py`.
