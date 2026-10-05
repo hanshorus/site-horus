@@ -404,6 +404,11 @@ p { margin: 0 0 1em; }
 .channel-value { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; letter-spacing: -.012em; color: var(--graphite-950); margin-bottom: 12px; overflow-wrap: anywhere; }
 .channel-value:hover { color: var(--accent); }
 .channel-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 16px; }
+/* Cards dividem as mesmas linhas: textos e botões principais ficam alinhados entre eles */
+@supports (grid-template-rows: subgrid) {
+  .channel { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .channel-actions { margin-top: 0; align-self: start; }
+}
 .channel-dark { background: var(--graphite-950); border-color: var(--graphite-950); border-top-color: var(--teal-400); color: rgba(255,255,255,.7); }
 .channel-dark > .icon { color: var(--teal-400); }
 .channel-dark .channel-label { color: rgba(255,255,255,.55); }
@@ -432,6 +437,10 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  /* O carrossel de clientes anima sempre (decisão do cliente); o botão de pausa continua valendo */
+  .marquee-track { animation: marquee 70s linear infinite !important; }
+  .marquee-reverse .marquee-track { animation-direction: reverse !important; animation-duration: 80s !important; }
+  .marquee:hover .marquee-track, .marquee-wrap.is-paused .marquee-track { animation-play-state: paused !important; }
 }
 
 /* ---------- Responsivo ---------- */
