@@ -759,6 +759,7 @@ def build_contact(c):
     P, nav = c.P, c.nav
     crumbs = [(nav["contact"], "contact")]
     jobs_mail = f"mailto:{EMAIL_RH}?subject={quote(P['jobs_subject'])}"
+    J = P["careers"]
     body = f'''
 {page_hero(c, crumbs)}
 
@@ -784,15 +785,30 @@ def build_contact(c):
           <a href="mailto:{EMAIL}" class="btn btn-primary">{icon("mail")} {P["email_btn"]}</a>
         </div>
       </article>
-      <article class="channel channel-dark reveal">
+      <article class="channel reveal">
         {icon("briefcase")}
         <p class="channel-label">{P["jobs_label"]}</p>
         <a class="channel-value" href="{jobs_mail}">{EMAIL_RH}</a>
-        <p>{P["jobs_text"]}</p>
+        <p class="muted">{P["jobs_text"]}</p>
         <div class="channel-actions">
-          <a href="{jobs_mail}" class="btn btn-light">{icon("mail")} {P["jobs_btn"]}</a>
+          <a href="#trabalhe-conosco" class="btn btn-primary">{icon("users")} {P["jobs_more"]}</a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt careers" id="trabalhe-conosco">
+  <div class="container split split-center split-photo-left">
+    <figure class="photo reveal">{c.img("img/fotos/profissionais.jpg", J["alt"])}</figure>
+    <div class="prose reveal">
+      <p class="eyebrow">{J["kicker"]}</p>
+      <h2>{J["title"]}</h2>
+      <p class="lead-dark">{J["lead"]}</p>
+      <p>{J["text"]}</p>
+      {feature_list(J["features"])}
+      <p class="careers-cta-text">{J["cta_text"]}</p>
+      <a href="{jobs_mail}" class="btn btn-primary">{icon("mail")} {P["jobs_btn"]}</a>
     </div>
   </div>
 </section>
