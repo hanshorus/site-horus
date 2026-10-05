@@ -72,5 +72,11 @@ Não edite os arquivos `.html` diretamente: eles são sobrescritos pelo script.
 | `assets/img/logo-horus-group.png` | Cabeçalho e rodapé de todas as páginas, imagens de compartilhamento | 600 × 231 px |
 | `assets/img/logo-horus-prevention.jpg` | Início, Quem somos e Horus Prevention | 1000 × 404 px |
 | `assets/img/logo-horus-risk.jpg` | Início, Quem somos e Horus Risk | 1000 × 404 px |
+| `assets/img/logo-horus-prevention-en.jpg`, `-es.jpg` | Mesmo uso, nas versões em inglês e espanhol (subtítulo traduzido) | 1000 × 404 px |
+| `assets/img/logo-horus-risk-en.jpg`, `-es.jpg` | Mesmo uso, nas versões em inglês e espanhol (subtítulo traduzido) | 1000 × 404 px |
 
+> Os subtítulos em inglês e espanhol foram escritos sobre o logo em português com a fonte Ubuntu Italic
+> (Light na Prevention, Regular na Risk), a mais próxima da original. Se a marca enviar logos novos,
+> é preciso também as versões com subtítulo em inglês e espanhol, com os mesmos nomes.
+>
 > Se os novos logos vierem em outro formato (por exemplo `.svg`), troque a extensão nas referências de `tools/build.py` e rode `python3 tools/build.py`.
