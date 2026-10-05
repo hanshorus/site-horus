@@ -138,8 +138,8 @@ def header(c):
         ("risk", "risk", [(nav["risk_about"], c.href("risk")),
                           (nav["risk_services"], c.href("risk", "produtos-e-servicos"))]),
         ("multimedia", "multimedia", []),
-        ("contact", "contact", []),
     ]
+    # Contato fica só no botão de destaque ("Fale conosco"), sem item repetido no menu
     active = {"about": "group", "diff": "group"}.get(c.key, c.key)
     items = []
     for label_key, page_key, sub in menu:
@@ -166,7 +166,7 @@ def header(c):
       <ul class="nav-list">{"".join(items)}</ul>
       <div class="nav-extra">
         <span class="lang" role="group" aria-label="{ui["lang_label"]}">{langs}</span>
-        <a href="{c.href("contact")}" class="btn btn-dark btn-sm">{ui["header_cta"]}</a>
+        <a href="{c.href("contact")}" class="btn btn-dark btn-sm"{' aria-current="page"' if c.key == "contact" else ""}>{ui["header_cta"]}</a>
       </div>
     </nav>
     <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="{ui["menu_open"]}"
